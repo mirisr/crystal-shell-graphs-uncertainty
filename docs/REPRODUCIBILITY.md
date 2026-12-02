@@ -132,13 +132,23 @@ python experiments/consistent_rollout/test_paper_model_uq_ispy2_ranking.py
 
 Candidate methods are ranked using I-SPY2 out-of-fold interval score while requiring coverage within 0.02 of the 0.90 target. The winner is frozen before the held-out cohort is scored. The released winner is the full-feature ExtraTrees locally scaled residual conformal method.
 
-The expected held-out result is recorded in `paper_model_uq_frozen_acrin.csv`. The final table is in `paper_model_uq_t0t3_summary.csv`.
+The canonical held-out result for the manuscript is coverage 0.936 (189 of 202), mean width 19.04 mL, and interval score 22.23, recorded in `revision1_statistics/table3_summary.csv`. `paper_model_uq_frozen_acrin.csv` is a later re-export that changes one boundary patient and records 188 of 202. Treat it as a sensitivity record. A rerun may land on either side of that boundary case. The final table is in `paper_model_uq_t0t3_summary.csv`.
 
 ## 10. Secondary pCR analysis
 
 The final pCR analysis uses `train_pcr_sklearn_probe.py` and the helper routines in `train_pcr_clinical_stack.py`. The internally selected L1 logistic classifier combines clinical covariates, graph-temporal summaries, and graph-derived model scores. It is selected on I-SPY2 out-of-fold predictions and scored once on ACRIN-6698.
 
 The pCR analysis includes observed T1 and T2 information. It must not be described as a pretreatment-only classifier. The final aggregate rows and fold-level internal results are included under `reports/reproducibility/nca/`.
+
+## 10a. Paired statistical comparisons
+
+The revised manuscript reports paired effect differences, 95% confidence intervals, and p values for Tables 2 through 4. Run:
+
+```bash
+python scripts/run_significance_analysis.py --source-root <frozen-prediction-directory>
+```
+
+The source directory must contain the five frozen patient-level prediction files named in `reports/reproducibility/nca/revision1_statistics/analysis_manifest.json`. These files are not redistributed. Their SHA-256 hashes in the manifest identify the exact inputs. With the recorded seed, 20,000 bootstrap replicates, and 100,000 sign-flip permutations, the script reproduces the released aggregate files byte for byte. Continuous endpoints use patient-level bootstrap intervals and two-sided sign-flip permutation tests, coverage uses exact McNemar tests, and AUC comparisons use paired DeLong tests with Holm adjustment.
 
 ## 11. Numerical acceptance checks
 

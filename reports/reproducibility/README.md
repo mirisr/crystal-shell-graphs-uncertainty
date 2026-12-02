@@ -15,5 +15,8 @@ The `nca/` directory contains only aggregate results and method-selection record
 | `acrin_holdout_paired_deltas.csv` | Paired held-out model comparisons |
 | `pcr_original_accuracy_comparison.csv` | Final internally selected and sensitivity pCR rows |
 | `internal_selected_clinical_graph_model_stack_ispy2_oof_by_fold.csv` | Fold-wise internal pCR results |
+| `revision1_statistics/` | Paired significance tests, confidence intervals, and source hashes for manuscript Tables 2 through 4 |
+
+`revision1_statistics/table3_summary.csv` holds the canonical locally scaled conformal result (189 of 202 covered). `paper_model_uq_frozen_acrin.csv` is a later re-export with one boundary patient changed (188 of 202) and is kept as a sensitivity record.
 
 `paper_results.csv` is a compact index of the headline manuscript values. The more detailed files in `nca/` preserve the calculation outputs at higher precision.

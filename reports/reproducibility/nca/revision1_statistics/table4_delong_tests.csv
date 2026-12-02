@@ -1,0 +1,3 @@
+cohort,n,comparison,auc_difference,ci95_low,ci95_high,test,p_raw,p_holm_across_cohorts
+I-SPY2 out-of-fold,556,Model stack minus clinical + graph temporal only,0.011914111702206465,-0.007566235530469562,0.03139445893488249,paired DeLong,0.23064187018603588,0.44035149474361224
+ACRIN-6698 held-out,202,Model stack minus clinical + graph temporal only,-0.019366197183098732,-0.050324731213353,0.011592336847155531,paired DeLong,0.22017574737180612,0.44035149474361224
