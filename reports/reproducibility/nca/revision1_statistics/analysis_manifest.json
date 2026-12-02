@@ -1,0 +1,28 @@
+{
+  "analysis_unit": "patient",
+  "seed": 20261028,
+  "bootstrap_replicates": 20000,
+  "permutation_replicates": 100000,
+  "continuous_test": "two-sided paired Monte Carlo sign-flip permutation",
+  "continuous_ci": "paired patient-level percentile bootstrap 95% confidence interval",
+  "coverage_test": "exact McNemar",
+  "auc_test": "paired DeLong",
+  "sources": {
+    "table2_nonembedding_mc.parquet": {
+      "sha256": "a58e35c0494a6db83bb7fbbfade7c6a2b25617871be34a0475e6aa4f75683126"
+    },
+    "table2_no_message_mc.parquet": {
+      "sha256": "1053cadbe28dd2c78942b6f2de79b8358753882bb125d23bbe5a9704dcfaaca1"
+    },
+    "table2_full_graph_mc.parquet": {
+      "sha256": "d0d9a837859d11b1ea32a0fa85f1b016ac1afd2aa9bf21353458f5eecb395517"
+    },
+    "table3_uq_method_predictions.csv": {
+      "sha256": "c9f31740bd9a6d6b5061c987d739765c4c91577ea46ad4aed3d5903f2a4e610b"
+    },
+    "table4_pcr_predictions.csv": {
+      "sha256": "81e62d9b0805c1ec28610ef5492910d58cd90ec3c209445bd6f4d85dc0348714"
+    }
+  },
+  "canonical_table3_note": "The manuscript-aligned frozen locally scaled artifact with 189 of 202 covered patients is retained. A later export changes one boundary case to 188 of 202."
+}
